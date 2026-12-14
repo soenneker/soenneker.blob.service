@@ -25,7 +25,8 @@ public sealed class BlobServiceUtil : IBlobServiceUtil
     {
         _config = config;
         _httpClientCache = httpClientCache;
-        _client = new AsyncSingleton<BlobServiceClient>(CreateClient);
+        _client = new AsyncSingleton<BlobServiceClient>(this,
+            static (state, token) => ((BlobServiceUtil)state).CreateClient(token));
     }
 
     private async ValueTask<BlobServiceClient> CreateClient(CancellationToken token)
